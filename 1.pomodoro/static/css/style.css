@@ -1,0 +1,181 @@
+:root {
+  --bg: #6258c8;
+  --card-bg: #f4f4f8;
+  --text: #2f2f38;
+  --accent: #6b75e9;
+  --ring-track: #e2e3e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 15% 10%, #7f74e4, var(--bg));
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(420px, 100%);
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 18px 30px rgba(47, 47, 56, 0.16);
+}
+
+.card-header h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.mode-label {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 30px;
+}
+
+.timer-ring {
+  width: 280px;
+  height: 280px;
+  margin: 18px auto;
+  position: relative;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--accent) 0deg, var(--accent) 360deg);
+}
+
+.timer-ring::before {
+  content: "";
+  width: 226px;
+  height: 226px;
+  border-radius: 50%;
+  background: var(--card-bg);
+}
+
+.timer-ring-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0deg, var(--accent) 360deg, var(--ring-track) 360deg);
+}
+
+.timer-center {
+  position: absolute;
+  width: 226px;
+  height: 226px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  display: grid;
+  place-items: center;
+}
+
+.timer-text {
+  margin: 0;
+  font-size: 58px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 11px 24px;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #6572e5, #5b4dc0);
+}
+
+.btn-secondary,
+.btn-ghost {
+  color: var(--accent);
+  background: transparent;
+}
+
+.summary {
+  margin-top: 24px;
+  border-radius: 16px;
+  background: #dedfed;
+  padding: 18px;
+}
+
+.summary h2 {
+  margin: 0 0 12px;
+  font-size: 30px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.summary-value {
+  margin: 0;
+  color: var(--accent);
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.summary-label {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 20px;
+}
+
+@media (max-width: 480px) {
+  .card-header h1 {
+    font-size: 28px;
+  }
+
+  .mode-label {
+    font-size: 24px;
+  }
+
+  .timer-ring {
+    width: 230px;
+    height: 230px;
+  }
+
+  .timer-ring::before,
+  .timer-center {
+    width: 180px;
+    height: 180px;
+  }
+
+  .timer-text {
+    font-size: 44px;
+  }
+
+  .btn {
+    font-size: 20px;
+  }
+
+  .summary h2 {
+    font-size: 24px;
+  }
+
+  .summary-value {
+    font-size: 30px;
+  }
+}

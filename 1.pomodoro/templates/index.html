@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="card-header">
+          <h1>ポモドーロタイマー</h1>
+        </header>
+
+        <p id="modeLabel" class="mode-label">作業中</p>
+
+        <div class="timer-ring" aria-hidden="true">
+          <div id="progressRing" class="timer-ring-progress"></div>
+          <div class="timer-center">
+            <p id="timerText" class="timer-text">25:00</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="startBtn" class="btn btn-primary" type="button">開始</button>
+          <button id="pauseBtn" class="btn btn-secondary" type="button">一時停止</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">リセット</button>
+        </div>
+
+        <section class="summary">
+          <h2>今日の進捗</h2>
+          <div class="summary-grid">
+            <div>
+              <p id="completedCount" class="summary-value">0</p>
+              <p class="summary-label">完了</p>
+            </div>
+            <div>
+              <p id="focusTime" class="summary-value">0時間0分</p>
+              <p class="summary-label">集中時間</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/timerLogic.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
